@@ -1,0 +1,1265 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MechFolk — Mechanical CAD & Design</title>
+
+  <!-- Google font (single link kept) -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <!-- Preload hero image or critical asset -->
+  <link rel="preload" as="image" href="assets/hero-hero.png">
+
+  <!-- Defer non-critical scripts -->
+  <script defer src="assets/js/site.js"></script>
+
+  <!-- paste this into your existing CSS (e.g., inside <head>) -->
+<style>
+/* Make About section stack and center on small screens */
+@media (max-width: 880px) {
+  /* target the outer container grid used in #about */
+  #about > div > div {
+    grid-template-columns: 1fr !important;   /* stack columns */
+    gap: 18px !important;
+    align-items: start !important;
+    justify-items: center !important;       /* center columns horizontally */
+    text-align: center !important;          /* center text inside children */
+  }
+
+  /* ensure the left aside (portrait card) becomes full width and centers its inner content */
+  #about aside {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    text-align: center !important;
+  }
+
+  /* center the portrait image and its wrapper */
+  #about aside img,
+  #about aside .portrait,
+  #about aside > div {
+    margin: 0 auto !important;
+    display: block !important;
+  }
+
+  /* center badges / logos and make them wrap nicely */
+  #about img[alt*="cert"],
+  #about img[alt*="CATIA"],
+  #about img[alt*="SolidWorks"],
+  #about img[alt*="AutoCAD"],
+  #about img[alt*="ANSYS"],
+  #about > div > div img {
+    margin: 8px auto !important;
+    display: inline-block !important;
+  }
+
+  /* center blockquotes / testimonials */
+  #about blockquote,
+  #about .testimonial {
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  /* right column content: center and make full width */
+  #about > div > div > div:last-child,
+  #about > div > div > div:nth-child(2) {
+    width: 100% !important;
+    max-width: 100% !important;
+    text-align: center !important;
+    margin: 0 auto !important;
+  }
+
+  /* avoid inputs, images, badges causing overflow */
+  #about img, #about svg { max-width: 100% !important; height: auto !important; }
+
+  /* reduce padding so it fits small screens */
+  #about { padding-left: 16px !important; padding-right: 16px !important; }
+}
+</style>
+
+  <style>
+    /* ---------- Theme & variables (single unified block) ---------- */
+    :root{
+      --bg: #ffffff;
+      --text: #2f3a44;
+      --muted: #6b7780;
+      --primary: #6F00FF;
+      --primary-dark: #4B00B2;
+      --primary-soft: rgba(111,0,255,0.06);
+      --primary-glow: rgba(111,0,255,0.12);
+      --accent: #ff6a00;
+      --glass: rgba(47,58,68,0.04);
+      --shadow: 0 6px 18px rgba(47,58,68,0.08);
+      --card-shadow: 0 10px 30px rgba(111,0,255,0.06);
+      --card-hover-shadow: 0 10px 40px rgba(111,0,255,0.12);
+      --radius: 12px;
+      --max-width: 1160px;
+      --transition: .25s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    /* Dark theme */
+    :root.dark {
+      --bg: #0f1116;
+      --text: #e9eef6;
+      --muted: #aeb7c2;
+      --primary: #8f5bff;
+      --primary-dark: #6b3be6;
+      --glass: rgba(255,255,255,0.03);
+      --shadow: 0 6px 18px rgba(0,0,0,0.6);
+    }
+
+    /* ---------- Reset & base ---------- */
+    * { box-sizing: border-box; }
+    html, body { height: 100%; max-width:100%; overflow-x:hidden; -webkit-text-size-adjust:100%; }
+    body {
+      margin:0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.45;
+    }
+    a{ color: inherit; text-decoration: none; }
+    img, svg, picture, video, iframe { max-width:100%; height:auto; display:block; }
+
+    
+
+    /* ---------- Header / Nav ---------- */
+    .site-header{
+      position: sticky;
+      top:0;
+      z-index: 60;
+      backdrop-filter: blur(6px);
+      background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.85));
+      box-shadow: var(--shadow);
+      border-bottom: 1px solid rgba(47,58,68,0.04);
+    }
+    .container{ max-width: var(--max-width); margin:0 auto; padding:14px 20px; display:flex; align-items:center; gap:20px; }
+    .logo { display:flex; align-items:center; gap:12px; min-width:170px; }
+    .logo-mark {
+      width:55px; height:55px; border-radius:10px;
+      background: linear-gradient(180deg, var(--primary), var(--primary-dark));
+      display:grid; place-items:center; color:white; font-weight:1000; flex-shrink:0; overflow:hidden;
+      box-shadow: 0 4px 10px rgba(88,169,240,0.28);
+    }
+    .logo-mark img{ width:100%; height:100%; object-fit:contain; display:block; }
+    .logo-text{ display:flex; flex-direction:column; line-height:1; }
+    .logo-text .brand{ font-weight:700; font-size:14px; color:var(--text); letter-spacing:0.2px; }
+    .logo-text .sub{ font-weight:500; font-size:12px; color:var(--muted); margin-top:2px; }
+
+    nav{ margin-left:10px; flex:1; display:flex; align-items:center; justify-content:flex-end; gap:18px; }
+    .nav-list{ display:flex; gap:18px; align-items:center; }
+    .nav-list a{ font-size:14px; padding:8px 6px; border-radius:8px; }
+    .nav-list a:hover{ background:var(--glass); }
+
+    .cta{
+      display:inline-flex; align-items:center; gap:10px; padding:10px 14px; border-radius:10px; font-weight:600; font-size:14px;
+      background:linear-gradient(180deg,var(--primary), var(--primary-dark)); color:white; border:none; cursor:pointer;
+      box-shadow: 0 6px 18px rgba(88,169,240,0.35); transition: transform .12s ease;
+    }
+    .cta:active{ transform: translateY(1px); }
+
+    .btn-outline{
+      padding:8px 12px; border-radius:10px; border:1px solid rgba(47,58,68,0.10); background:transparent; color:var(--text);
+      font-weight:600; font-size:14px; cursor:pointer;
+    }
+
+    .hamburger{ display:none; width:44px; height:44px; border-radius:10px; background:transparent; border:none; align-items:center; justify-content:center; cursor:pointer; }
+    .hamburger .bar{ width:18px; height:2px; background:var(--text); display:block; position:relative; transition:.18s ease; }
+    .hamburger .bar::before, .hamburger .bar::after{ content:""; position:absolute; left:0; width:18px; height:2px; background:var(--text); transition:.18s; }
+    .hamburger .bar::before{ transform: translateY(-6px); } .hamburger .bar::after{ transform: translateY(6px); }
+    .hamburger.open .bar{ background:transparent; } .hamburger.open .bar::before{ transform: rotate(45deg); } .hamburger.open .bar::after{ transform: rotate(-45deg); }
+
+    .mobile-menu{ display:none; position: fixed; inset: 68px 14px auto 14px; background:white; border-radius:12px; box-shadow: 0 14px 40px rgba(47,58,68,0.12); padding:14px; z-index:70; width: calc(100% - 28px); }
+    .mobile-menu .nav-list{ flex-direction:column; gap:8px; align-items:flex-start; }
+    .mobile-ctas{ display:flex; gap:10px; padding-top:8px; }
+
+    @media (max-width: 880px){
+      .nav-list{ display:none; } .cta{ display:none; } .hamburger{ display:flex; } .container{ padding:12px 16px; } .logo{ min-width: 140px; }
+      .mobile-menu{ left:12px !important; right:12px !important; width:auto !important; max-width: calc(100% - 24px) !important; }
+    }
+
+    main{ max-width: var(--max-width); margin: 40px auto; padding:0 20px; }
+
+    /* ---------- Small utility components used across sections ---------- */
+    .chip { background: rgba(111,0,255,0.04); color:var(--primary); padding:6px 10px; border-radius:999px; font-size:13px; display:inline-block; }
+    .reveal { will-change: transform, opacity; transition: opacity .32s var(--transition), transform .3s var(--transition); }
+
+    /* ---------- Scoped card styles / services / pricing / contact (kept same as original but consolidated) ---------- */
+    /* Services cards */
+    .services-grid { margin-top: 12px; display:grid; gap:18px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .svc-card{ position:relative; display:flex; background: linear-gradient(180deg, #ffffff, rgba(111,0,255,0.02)); border-radius:14px; overflow:hidden; min-height:120px; box-shadow: 0 8px 30px rgba(16,24,32,0.06); transition: transform .18s ease, box-shadow .18s ease; border: 1px solid rgba(47,58,68,0.04); }
+    .svc-card .accent{ width:8px; background: linear-gradient(180deg, var(--primary), var(--primary-dark)); flex-shrink:0; border-top-left-radius:14px; border-bottom-left-radius:14px; }
+    .svc-card .svc-content{ padding:18px 18px; display:flex; flex-direction:column; gap:8px; flex:1; }
+    .svc-head{ display:flex; align-items:center; gap:12px; }
+    .svc-icon{ width:44px; height:44px; border-radius:10px; background: linear-gradient(180deg, var(--primary), var(--primary-dark)); display:grid; place-items:center; box-shadow: 0 6px 16px rgba(111,0,255,0.08); flex-shrink:0; }
+    .svc-card h3{ margin:0; font-size:16px; font-weight:800; color:var(--text); line-height:1.05; }
+    .svc-card p{ margin:0; color:var(--muted); font-size:14px; }
+    .svc-card:hover, .svc-card:focus-within{ transform: translateY(-6px); box-shadow: 0 18px 48px rgba(16,24,32,0.12); }
+
+    /* Pricing card styles */
+    .pricing-grid{ display:grid; gap:20px; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); margin-top:18px; }
+    .price-card{ position:relative; display:flex; background: linear-gradient(180deg, #ffffff, rgba(111,0,255,0.02)); border-radius:14px; overflow:hidden; min-height:220px; box-shadow: 0 8px 30px rgba(16,24,32,0.06); transition: transform .18s ease, box-shadow .18s ease; border:1px solid rgba(47,58,68,0.04); }
+    .price-card.featured{ background: linear-gradient(180deg, rgba(111,0,255,0.02), rgba(111,0,255,0.01)); box-shadow: 0 18px 48px rgba(111,0,255,0.08); border: 1px solid rgba(111,0,255,0.06); }
+    .price-card .accent{ width:8px; background: linear-gradient(180deg, var(--primary), var(--primary-dark)); flex-shrink:0; border-top-left-radius:14px; border-bottom-left-radius:14px; }
+    .price-body{ padding:18px; display:flex; flex-direction:column; gap:10px; flex:1; }
+    .price-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+
+    /* Contact & form styles */
+    .contact-card{ position:relative; background: linear-gradient(180deg, #ffffff, rgba(111,0,255,0.02)); border-radius:14px; padding:18px; box-shadow: 0 12px 36px rgba(16,24,32,0.06); border:1px solid rgba(47,58,68,0.04); display:flex; flex-direction:column; }
+    .info-card{ background: linear-gradient(180deg, rgba(111,0,255,0.04), rgba(111,0,255,0.02)); border-radius:14px; padding:18px; box-shadow: 0 10px 30px rgba(16,24,32,0.04); border:1px solid rgba(47,58,68,0.04); }
+    .input, .textarea, .file-input, select { width:100%; padding:12px 12px; border-radius:10px; border:1px solid rgba(47,58,68,0.08); font-size:14px; color:var(--text); background:white; outline:none; transition: box-shadow .12s ease, border-color .12s ease; }
+    .label{ font-weight:700; color:var(--text); margin-bottom:6px; font-size:13px; }
+    .textarea{ min-height:120px; resize:vertical; }
+    .hint{ font-size:12px; color:var(--muted); margin-top:6px; }
+
+    /* Footer & misc */
+    footer{ background: var(--bg); border-top:1px solid rgba(47,58,68,0.04); padding:28px 20px; margin-top:40px; }
+    #backToTop{ position:fixed; right:20px; bottom:20px; width:48px; height:48px; border-radius:12px; border:none; display:grid; place-items:center; background:linear-gradient(180deg,var(--primary),var(--primary-dark)); color:white; box-shadow:0 10px 30px rgba(88,169,240,0.18); cursor:pointer; z-index:120; }
+
+    /* ---------- Mobile specific prominence and overflow fixes ---------- */
+    @media (max-width: 880px) {
+      /* boost cards to pop from background */
+      .svc-card, .price-card, .proj-card, .contact-card, .info-card, aside, .testimonial, blockquote, .card {
+        background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,255,255,0.995));
+        border: 1px solid rgba(47,58,68,0.06);
+        box-shadow: 0 8px 30px rgba(16,24,32,0.08), 0 2px 8px rgba(111,0,255,0.025) inset;
+        border-radius: 14px;
+        transform: translateZ(0);
+        transition: box-shadow .18s ease, transform .12s ease;
+      }
+
+      .svc-card .accent, .price-card .accent { width:10px !important; background: linear-gradient(180deg, var(--primary), var(--primary-dark)) !important; box-shadow: 0 6px 22px rgba(111,0,255,0.08); }
+
+      .proj-card img { background: linear-gradient(180deg, rgba(111,0,255,0.02), rgba(111,0,255,0.01)); border-radius:10px; object-fit:cover; }
+
+      .primary-cta { box-shadow: 0 16px 44px rgba(111,0,255,0.14); padding-top:12px; padding-bottom:12px; border-radius:14px; font-weight:800; }
+
+      .btn-outline { background: rgba(255,255,255,0.92); border: 1px solid rgba(47,58,68,0.06); box-shadow: 0 6px 20px rgba(16,24,32,0.03); }
+
+      blockquote, .testimonial { background: linear-gradient(180deg, rgba(111,0,255,0.02), rgba(255,255,255,0.98)); border: 1px solid rgba(111,0,255,0.04); box-shadow: 0 10px 30px rgba(16,24,32,0.05); }
+
+      .proj-card span, .tag, .chip { background: rgba(111,0,255,0.04); color: var(--primary); border-radius:999px; padding:6px 10px; box-shadow: 0 6px 18px rgba(111,0,255,0.04); }
+
+      main, section { padding-left: 16px !important; padding-right: 16px !important; }
+
+      /* Modal: fit to viewport & prevent overflow */
+      #caseModal > .modal-inner { width: calc(100% - 24px) !important; max-width: calc(100% - 24px) !important; margin: 12px auto !important; padding: 14px !important; box-sizing: border-box !important; overflow: hidden; }
+      #caseModal header { display:flex !important; flex-direction:column !important; align-items:center !important; gap:10px !important; text-align:center !important; }
+      #caseModal article { display:grid !important; grid-template-columns: 1fr !important; gap:12px !important; align-items:start !important; }
+      #caseModal img { max-width:100% !important; height:auto !important; object-fit:contain !important; }
+
+      /* Contact / grid stacks */
+      [style*="grid-template-columns: 1fr 420px"], [style*="grid-template-columns: 1fr 360px"], [style*="grid-template-columns: 1fr 320px"] { grid-template-columns: 1fr !important; }
+      aside, .info-card, #mobileMenu, .price-body, .svc-card { width:100% !important; max-width:100% !important; }
+
+      input, textarea, select, .input, .textarea { min-width:0 !important; width:100% !important; box-sizing:border-box; }
+    }
+
+  </style>
+</head>
+
+<body>
+<header class="site-header">
+  <div class="container">
+    <!-- Dark mode toggle (single instance) -->
+    <button id="darkToggle" aria-label="Toggle dark mode" style="border:none; background:transparent; cursor:pointer; padding:8px; font-size:18px;">
+      🌙
+    </button>
+
+    <!-- Logo -->
+    <a href="#home" class="logo" aria-label="MechFolk home">
+      <div class="logo-mark">
+        <img src="assets/mechfolk-logo.svg" alt="MechFolk logo">
+      </div>
+
+      <div class="logo-text">
+        <div class="brand">MechFolk</div>
+        <div class="sub">Mechanical Design</div>
+      </div>
+    </a>
+
+    <!-- Navigation -->
+    <nav>
+      <div class="nav-list">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <button class="cta" onclick="location.href='#contact'">Get a Quote</button>
+
+      <button class="hamburger" id="navToggle" aria-label="Open menu">
+        <span class="bar"></span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="nav-list">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <div class="mobile-ctas">
+      <button class="cta" style="flex:1" onclick="location.href='#contact'">Get a Quote</button>
+      <button class="btn-outline" style="flex:1" onclick="location.href='#portfolio'">View Portfolio</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ===== HERO ===== -->
+  <section id="hero" aria-label="Hero" style="padding:48px 20px 22px;">
+    <div style="max-width:1160px; margin:0 auto; display:grid; grid-template-columns: 1fr 420px; gap:36px; align-items:center;">
+      <div>
+        <div style="display:inline-flex; align-items:center; gap:10px; margin-bottom:14px;">
+          <span style="display:inline-block; font-size:12px; font-weight:700; color:var(--primary); background:rgba(88,169,240,0.08); padding:6px 10px; border-radius:999px;">
+            Product CAD · FEA · Fabrication
+          </span>
+          <span style="font-size:13px; color:var(--muted); margin-left:8px;">Trusted by startups & manufacturers</span>
+        </div>
+
+        <h1 style="margin:0 0 16px; font-size:34px; line-height:1.05; color:var(--text);">
+          Production-ready CAD & Mechanical Design — from concept to manufacture
+        </h1>
+
+        <p style="margin:0 0 22px; font-size:16px; color:var(--muted); max-width:680px;">
+          We deliver precise 3D models, manufacturable 2D drawings, and FEA-validated designs so your vendor can build — fast and without rework. Native files, STEP, BOMs and manufacturing notes included.
+        </p>
+
+        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:18px;">
+          <a class="cta" href="#contact" style="text-decoration:none;">Get a Quote</a>
+          <a class="btn-outline" href="#portfolio" style="text-decoration:none;">View Portfolio</a>
+        </div>
+
+        <div style="display:flex; gap:18px; align-items:center; flex-wrap:wrap; color:var(--muted); font-size:13px;">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <strong style="color:var(--text); font-weight:700;">12+</strong>
+            <span>Projects delivered</span>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:8px;">
+            <strong style="color:var(--text); font-weight:700;">CATIA & SolidWorks</strong>
+            <span>Certified</span>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:8px;">
+            <strong style="color:var(--text); font-weight:700;">48–72 hrs</strong>
+            <span>Typical response time</span>
+          </div>
+        </div>
+
+        <ul style="margin:18px 0 0 0; padding-left:18px; color:var(--muted); font-size:14px; max-width:640px;">
+          <li>Quick scope → fixed quote → milestone-based delivery</li>
+          <li>Files provided: native CAD, STEP/IGES, detailed PDFs, BOM</li>
+        </ul>
+      </div>
+
+      <aside aria-hidden="true" style="background:linear-gradient(180deg, rgba(88,169,240,0.06), rgba(88,169,240,0.02)); border-radius:12px; padding:18px; box-shadow: 0 10px 30px rgba(47,58,68,0.04);">
+        <div style="width:100%; height:260px; border-radius:10px; background:linear-gradient(135deg, #ffffff, rgba(88,169,240,0.03)); display:flex; align-items:center; justify-content:center; overflow:hidden;">
+          <img src="assets/hero-cad-sample.png" alt="CAD sample render" style="max-width:100%; max-height:100%; object-fit:contain; opacity:0.98;">
+        </div>
+
+        <div style="padding-top:12px;">
+          <div style="font-weight:700; color:var(--text); font-size:15px; margin-bottom:6px;">Sample: Shell & Tube Heat Exchanger</div>
+          <div style="color:var(--muted); font-size:14px; line-height:1.4;">
+            Full assembly model, fabrication drawings, BOM and basic FEA pre-check — delivered production-ready.
+          </div>
+
+          <div style="display:flex; gap:8px; margin-top:12px;">
+            <a class="cta" href="#portfolio" style="padding:8px 12px; font-size:13px;">See case study</a>
+            <a class="btn-outline" href="#contact" style="padding:8px 12px; font-size:13px;">Request similar</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===== Services ===== -->
+  <section id="services" aria-label="Services" style="padding:40px 20px 72px;">
+    <div style="max-width:1160px; margin:0 auto;">
+      <h2 style="margin:0 0 14px; font-size:22px; color:var(--text);">What we do</h2>
+      <p style="margin:0 0 22px; color:var(--muted);">Technical CAD, shop-ready drawings and engineering validation — delivered production-ready.</p>
+
+      <div class="services-grid">
+        <article class="svc-card" role="article" aria-labelledby="svc1-title">
+          <div class="accent"></div>
+          <div class="svc-content">
+            <div class="svc-head">
+              <div class="svc-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M21 16V8L12 3 3 8v8l9 5 9-5z" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <h3 id="svc1-title">3D CAD &amp; Assembly</h3>
+            </div>
+            <p>Parametric models, assemblies, interference checks and vendor-ready exports (STEP, IGES).</p>
+          </div>
+        </article>
+
+        <article class="svc-card" role="article" aria-labelledby="svc2-title">
+          <div class="accent"></div>
+          <div class="svc-content">
+            <div class="svc-head">
+              <div class="svc-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 21v-6l9-6 9 6v6" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <h3 id="svc2-title">2D Manufacturing Drawings</h3>
+            </div>
+            <p>Fully dimensioned drawings with GD&amp;T and welding notes for fabrication teams.</p>
+          </div>
+        </article>
+
+        <article class="svc-card" role="article" aria-labelledby="svc3-title">
+          <div class="accent"></div>
+          <div class="svc-content">
+            <div class="svc-head">
+              <div class="svc-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M3 12h18" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <h3 id="svc3-title">FEA &amp; Validation</h3>
+            </div>
+            <p>Linear static and thermal checks, annotated reports and suggested geometry fixes.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Portfolio (unified renderer: JSON first, fallback to inline projects) ===== -->
+  <section id="portfolio" aria-label="Portfolio" style="padding:36px 20px 120px;">
+    <div style="max-width:1160px; margin:0 auto;">
+      <h2 style="margin:0 0 8px; font-size:22px; color:var(--text)">Portfolio</h2>
+      <p style="margin:0 0 20px; color:var(--muted)">Featured projects and production-ready deliverables. Click any project to view the case study.</p>
+
+      <!-- Filters -->
+      <div id="portfolioFilters" style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
+        <input id="portfolioSearch" placeholder="Search case studies" style="padding:10px 12px; border-radius:10px; border:1px solid rgba(47,58,68,0.08); min-width:180px; flex:1;">
+        <div id="portfolioTags" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
+        <button id="clearFilters" class="btn-outline" style="padding:8px 12px; border-radius:10px; border:1px solid rgba(47,58,68,0.08); background:transparent; cursor:pointer;">Clear</button>
+      </div>
+
+      <!-- Grid -->
+      <div id="portfolioGrid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:18px; margin-top:4px;"></div>
+    </div>
+
+    <!-- Modal -->
+    <div id="caseModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" style="display:none; position:fixed; inset:0; z-index:200; padding:28px; overflow:auto; background: rgba(16,20,24,0.5);">
+      <div class="modal-inner" style="max-width:980px; margin:40px auto; background:white; border-radius:12px; padding:20px; box-shadow:0 20px 60px rgba(16,20,24,0.4); position:relative;">
+        <button id="modalClose" aria-label="Close case study" style="position:absolute; right:14px; top:12px; background:transparent; border:none; font-size:20px; cursor:pointer;">✕</button>
+
+        <header style="display:flex; gap:16px; align-items:flex-start; margin-top:6px; flex-wrap:wrap;">
+          <div style="flex:1; min-width:220px;">
+            <h3 id="modalTitle" style="margin:0; font-size:20px; color:var(--text)"></h3>
+            <p id="modalSubtitle" style="margin:6px 0 12px; color:var(--muted)"></p>
+            <div id="modalTags" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;"></div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:6px;">
+              <a id="modalDownload" class="cta" href="#" style="text-decoration:none; padding:8px 12px; font-size:14px; display:inline-block;">Download deliverables</a>
+              <a id="modalContact" class="btn-outline" href="#contact" style="padding:8px 12px; font-size:14px; display:inline-block;">Request similar</a>
+            </div>
+          </div>
+
+          <div style="width:220px; flex-shrink:0; text-align:right;">
+            <div id="modalMetrics" style="color:var(--muted); font-size:13px;"></div>
+          </div>
+        </header>
+
+        <hr style="border:none; border-top:1px solid rgba(47,58,68,0.06); margin:16px 0;">
+
+        <article id="modalArticle" style="display:grid; grid-template-columns: 1fr 320px; gap:18px; align-items:start;">
+          <div>
+            <h4 style="margin:0 0 8px; color:var(--text);">Problem</h4>
+            <p id="modalProblem" style="margin-top:0; color:var(--muted);"></p>
+
+            <h4 style="margin:12px 0 8px; color:var(--text);">Approach</h4>
+            <p id="modalApproach" style="margin-top:0; color:var(--muted);"></p>
+
+            <h4 style="margin:12px 0 8px; color:var(--text);">Deliverables</h4>
+            <ul id="modalDeliverables" style="margin:0 0 10px 18px; color:var(--muted);"></ul>
+
+            <h4 style="margin:12px 0 8px; color:var(--text);">Results</h4>
+            <p id="modalResults" style="margin-top:0; color:var(--muted);"></p>
+          </div>
+
+          <aside id="modalAside" style="border-radius:10px; padding:10px; background:linear-gradient(180deg, rgba(88,169,240,0.04), rgba(88,169,240,0.02));">
+            <div id="modalGallery" style="display:flex; flex-direction:column; gap:8px; align-items:center;"></div>
+          </aside>
+        </article>
+
+        <footer style="margin-top:18px; color:var(--muted); font-size:13px;">
+          <div>Project files & format: <span id="modalFileList"></span></div>
+        </footer>
+      </div>
+    </div>
+
+    <!-- ===== portfolio renderer + auto-filter script (unified) ===== -->
+    <script>
+    (function(){
+      const CASES_JSON = 'assets/cases.json';
+      const grid = document.getElementById('portfolioGrid');
+      const tagContainer = document.getElementById('portfolioTags');
+      const searchInput = document.getElementById('portfolioSearch');
+      const clearBtn = document.getElementById('clearFilters');
+
+      // Modal refs
+      const caseModal = document.getElementById('caseModal');
+      const modalInner = caseModal.querySelector('.modal-inner');
+      const modalClose = document.getElementById('modalClose');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalSubtitle = document.getElementById('modalSubtitle');
+      const modalTags = document.getElementById('modalTags');
+      const modalMetrics = document.getElementById('modalMetrics');
+      const modalProblem = document.getElementById('modalProblem');
+      const modalApproach = document.getElementById('modalApproach');
+      const modalDeliverables = document.getElementById('modalDeliverables');
+      const modalResults = document.getElementById('modalResults');
+      const modalGallery = document.getElementById('modalGallery');
+      const modalFileList = document.getElementById('modalFileList');
+      const modalDownload = document.getElementById('modalDownload');
+
+      let cases = []; // loaded data
+      let cards = [];
+      let activeTags = new Set();
+
+      // Inline fallback projects (keeps your inline data)
+      const projects = [
+        {
+          id: "hex1",
+          title: "Shell & Tube Heat Exchanger — 3D Model & Drawings",
+          subtitle: "Production-ready CAD assembly, BOM & fabrication drawings",
+          tags: ["CAD", "Fabrication", "Heat Exchanger", "SolidWorks"],
+          description: "Full assembly 3D model, interference checks and vendor-ready manufacturing drawings (PDF + native CAD).",
+          short: "Full assembly 3D model, interference checks and vendor-ready manufacturing drawings (PDF + native CAD).",
+          problem: "Client had hand sketches and overall dimensions but required accurate nozzle placement, tube bundle layout and fabrication-ready drawings to manufacture the exchanger.",
+          approach: "Used SolidWorks to create a parametric assembly (shell, bundle, baffles, channel head, nozzles). Performed interference checks, added weld gaps, and created detailed 2D fabrication drawings with GD&T and BOM.",
+          deliverables: ["Native CAD files (SLDPRT/SLDASM)", "STEP export", "PDF fabrication drawings", "BOM (CSV)"],
+          results: "Workshop reported a ~20% reduction in assembly time and eliminated multiple RFIs due to missing dimensions.",
+          images: ["assets/hex_render_1.jpg","assets/hex_exploded.jpg"],
+          files: [{name:"Fabrication Drawings (PDF)", href:"assets/hex_drawings_sample.pdf"}]
+        }
+        // You can add more inline projects here as fallback
+      ];
+
+      // Try to load JSON, otherwise fall back to inline projects
+      async function loadCases(){
+        try{
+          const res = await fetch(CASES_JSON);
+          if(!res.ok) throw new Error('HTTP ' + res.status);
+          cases = await res.json();
+        } catch(err){
+          // fallback to inline projects variable
+          console.warn('Could not load cases.json — using inline projects fallback.', err);
+          cases = Array.isArray(projects) ? projects.slice() : [];
+        }
+
+        // Render the cards from 'cases'
+        renderCards();
+        buildTagButtons();
+        attachHandlers();
+      }
+
+      function renderCards(){
+        grid.innerHTML = '';
+        cards = [];
+        cases.forEach(p => {
+          const art = document.createElement('article');
+          art.className = 'proj-card reveal';
+          art.dataset.id = p.id;
+          art.dataset.tags = (p.tags || []).join(',');
+          art.innerHTML = `
+            <div style="border-radius:12px; overflow:hidden; background:linear-gradient(180deg, rgba(111,0,255,0.02), rgba(111,0,255,0.01)); min-height:140px; display:flex; align-items:flex-start; justify-content:center;">
+              <img data-src="${(p.images && p.images[0]) || p.thumb || 'assets/placeholder.jpg'}" src="${(p.images && p.images[0]) || p.thumb || 'assets/placeholder.jpg'}" alt="${p.title}" style="width:100%; height:140px; object-fit:cover; display:block;">
+            </div>
+            <div style="padding:14px;">
+              <h3 style="margin:0 0 8px; font-size:16px; color:var(--text)">${p.title}</h3>
+              <p style="margin:0 0 12px; color:var(--muted); font-size:14px;">${p.short || p.description || ''}</p>
+              <div class="chips" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+                ${(p.tags || []).map(t=>`<span class="chip" style="background:rgba(111,0,255,0.04); color:var(--primary); padding:6px 10px; border-radius:999px; font-size:13px;">${t}</span>`).join('')}
+              </div>
+              <div style="display:flex; gap:10px; align-items:center;">
+                <a href="#" class="btn-outline view-case" data-open="${p.id}" style="padding:8px 12px; border-radius:10px; border:1px solid rgba(47,58,68,0.08); background:transparent; text-decoration:none; color:var(--text); font-weight:700;">View case study</a>
+              </div>
+            </div>
+          `;
+          grid.appendChild(art);
+          cards.push(art);
+        });
+      }
+
+      function buildTagButtons(){
+        const allTags = [...new Set(cards.flatMap(c => (c.dataset.tags||'').split(',').map(t=>t.trim()).filter(Boolean)))].sort();
+        tagContainer.innerHTML = '';
+        allTags.forEach(tag=>{
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'chip';
+          b.textContent = tag;
+          b.dataset.tag = tag;
+          b.style.padding = '6px 10px';
+          b.style.borderRadius = '999px';
+          b.style.border = 'none';
+          b.style.cursor = 'pointer';
+          b.style.background = 'transparent';
+          b.style.color = 'var(--text)';
+          b.addEventListener('click', ()=> toggleTag(tag));
+          tagContainer.appendChild(b);
+        });
+      }
+
+      function toggleTag(tag){
+        if(activeTags.has(tag)) activeTags.delete(tag); else activeTags.add(tag);
+        updateTagUI();
+        render();
+      }
+
+      function updateTagUI(){
+        tagContainer.querySelectorAll('button').forEach(btn=>{
+          const t = btn.dataset.tag;
+          if(activeTags.has(t)){
+            btn.style.boxShadow = '0 10px 30px rgba(111,0,255,0.12)';
+            btn.style.background = 'rgba(111,0,255,0.06)';
+            btn.style.color = 'var(--primary)';
+          } else {
+            btn.style.boxShadow = '';
+            btn.style.background = 'transparent';
+            btn.style.color = 'var(--text)';
+          }
+        });
+      }
+
+      function render(){
+        const q = (searchInput.value || '').trim().toLowerCase();
+        cards.forEach(card => {
+          const text = (card.innerText || '').toLowerCase();
+          const tags = (card.dataset.tags || '').toLowerCase();
+          const matchesText = !q || text.indexOf(q) !== -1;
+          const matchesTags = activeTags.size === 0 || [...activeTags].every(t => tags.indexOf(t.toLowerCase()) !== -1);
+          card.style.display = (matchesText && matchesTags) ? '' : 'none';
+        });
+      }
+
+      function attachHandlers(){
+        // delegated click for view-case
+        grid.addEventListener('click', (e)=>{
+          const a = e.target.closest('.view-case');
+          if(!a) return;
+          e.preventDefault();
+          const id = a.dataset.open;
+          const p = cases.find(x => x.id === id);
+          if(p) openModalWithData(p);
+        });
+
+        searchInput.addEventListener('input', () => render());
+
+        clearBtn.addEventListener('click', ()=>{
+          activeTags = new Set();
+          searchInput.value = '';
+          updateTagUI();
+          render();
+        });
+
+        modalClose.addEventListener('click', closeModal);
+        caseModal.addEventListener('click', (ev) => {
+          if(ev.target === caseModal) closeModal();
+        });
+
+        document.addEventListener('keydown', (e)=>{
+          if(e.key === 'Escape' && caseModal.style.display === 'block') closeModal();
+        });
+      }
+
+      function openModalWithData(p){
+        modalTitle.textContent = p.title || '';
+        modalSubtitle.textContent = p.subtitle || '';
+        modalTags.innerHTML = (p.tags || []).map(t => `<span style="background:rgba(111,0,255,0.04); color:var(--primary); padding:6px 10px; border-radius:999px; font-size:13px; margin-right:6px;">${t}</span>`).join('');
+
+        modalMetrics.innerHTML = (p.year ? `<div><strong>${p.year}</strong></div>` : '') + (p.client ? `<div style="margin-top:6px;">${p.client}</div>` : '');
+
+        modalProblem.textContent = p.problem || '';
+        modalApproach.textContent = p.approach || '';
+        modalResults.textContent = p.results || '';
+
+        modalDeliverables.innerHTML = (p.deliverables || []).map(d => `<li>${d}</li>`).join('');
+
+        modalFileList.textContent = (p.files || []).map(f => f.name || f).join(', ') || (p.fileList || p.formats || '');
+
+        if(p.files && p.files.length && p.files[0].href){
+          modalDownload.href = p.files[0].href;
+          modalDownload.style.display = 'inline-block';
+        } else {
+          modalDownload.href = '#';
+          modalDownload.style.display = 'none';
+        }
+
+        // Gallery
+        modalGallery.innerHTML = '';
+        (p.images || []).forEach(src=>{
+          const img = document.createElement('img');
+          img.src = src;
+          img.alt = p.title || '';
+          img.style.width = '100%';
+          img.style.borderRadius = '8px';
+          img.style.display = 'block';
+          modalGallery.appendChild(img);
+        });
+
+        caseModal.style.display = 'block';
+        const inner = modalInner;
+        if(window.innerWidth <= 880){
+          inner.style.width = 'calc(100% - 24px)';
+          inner.style.maxWidth = 'calc(100% - 24px)';
+          inner.style.margin = '12px auto';
+          inner.style.maxHeight = (window.innerHeight - 40) + 'px';
+          inner.style.overflowY = 'auto';
+        } else {
+          inner.style.width = '';
+          inner.style.maxWidth = '';
+          inner.style.margin = '';
+          inner.style.maxHeight = '';
+          inner.style.overflowY = '';
+        }
+        modalClose.focus && modalClose.focus();
+      }
+
+      function closeModal(){
+        caseModal.style.display = 'none';
+        modalInner.style.maxHeight = '';
+      }
+
+      // Kick off
+      loadCases();
+    })();
+    </script>
+  </section>
+
+  <!-- ===== Pricing (kept content identical) ===== -->
+  <section id="pricing" aria-label="Pricing" style="padding:44px 20px 84px;">
+    <div style="max-width:1160px; margin:0 auto;">
+      <h2 style="margin:0 0 10px; font-size:22px; color:var(--text);">Pricing</h2>
+      <p style="margin:0 0 20px; color:var(--muted)">Transparent, project-based pricing. Choose a package or request a custom quote — final price depends on complexity.</p>
+
+      <div class="pricing-grid" style="display:grid; gap:20px; margin-top:18px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+        <!-- Starter -->
+        <article class="price-card" aria-labelledby="price-starter" role="article">
+          <div class="accent"></div>
+          <div class="price-body">
+            <header class="price-head">
+              <div>
+                <div id="price-starter" style="font-weight:800; font-size:16px; color:var(--text);">Starter</div>
+                <div style="color:var(--muted); font-size:13px; margin-top:6px;">Good for simple parts & single components</div>
+              </div>
+
+              <div style="text-align:right;">
+                <div style="font-size:13px; color:var(--muted);">From</div>
+                <div class="price-tag" style="font-weight:900; color:var(--primary); font-size:20px; margin-top:6px;">₹1,500</div>
+                <div style="font-size:12px; color:var(--muted);">per part</div>
+              </div>
+            </header>
+
+            <ul class="price-list" style="margin:14px 0 18px 18px; color:var(--muted);">
+              <li>1× 3D part model (native + STEP)</li>
+              <li>1× 2D drawing (PDF)</li>
+              <li>1 revision</li>
+            </ul>
+
+            <div class="price-ctas" style="display:flex; gap:10px; align-items:center; margin-top:auto;">
+              <a class="btn-outline" href="#contact" style="padding:10px 12px; text-decoration:none;">Request quote</a>
+              <button class="cta primary-cta" onclick="location.href='#contact'">Order Starter</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Professional -->
+        <article class="price-card" aria-labelledby="price-pro" role="article">
+          <div class="accent"></div>
+          <div class="price-body">
+            <header class="price-head">
+              <div>
+                <div id="price-pro" style="font-weight:800; font-size:16px; color:var(--text);">Professional</div>
+                <div style="color:var(--muted); font-size:13px; margin-top:6px;">Complex parts, assemblies & small mechanisms</div>
+              </div>
+
+              <div style="text-align:right;">
+                <div style="font-size:13px; color:var(--muted);">From</div>
+                <div class="price-tag" style="font-weight:900; color:var(--primary); font-size:20px; margin-top:6px;">₹6,000</div>
+                <div style="font-size:12px; color:var(--muted);">per assembly</div>
+              </div>
+            </header>
+
+            <ul class="price-list" style="margin:14px 0 18px 18px; color:var(--muted);">
+              <li>Full CAD assembly + parametric parts</li>
+              <li>Fabrication drawings set (PDF + DWG)</li>
+              <li>BOM (CSV) & interference checks</li>
+              <li>Up to 3 revisions</li>
+            </ul>
+
+            <div class="price-ctas" style="display:flex; gap:10px; align-items:center; margin-top:auto;">
+              <a class="btn-outline" href="#contact" style="padding:10px 12px; text-decoration:none;">Request quote</a>
+              <button class="cta primary-cta" onclick="location.href='#contact'">Order Professional</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Custom / Enterprise -->
+        <article class="price-card featured" aria-labelledby="price-custom" role="article">
+          <div class="accent"></div>
+          <div class="price-body">
+            <header class="price-head">
+              <div>
+                <div id="price-custom" style="font-weight:800; font-size:16px; color:var(--text);">Custom / Enterprise</div>
+                <div style="color:var(--muted); font-size:13px; margin-top:6px;">For large assemblies, FEA packages & multi-discipline projects</div>
+              </div>
+
+              <div style="text-align:right;">
+                <div style="font-size:13px; color:var(--muted);">Starting at</div>
+                <div class="price-tag" style="font-weight:900; color:var(--primary); font-size:20px; margin-top:6px;">Contact</div>
+                <div style="font-size:12px; color:var(--muted);">quote</div>
+              </div>
+            </header>
+
+            <ul class="price-list" style="margin:14px 0 18px 18px; color:var(--muted);">
+              <li>Multi-part assemblies, BOM, vendor drawings</li>
+              <li>FEA & validation reports (quoted separately)</li>
+              <li>Multiple revisions & engineering iterations</li>
+              <li>Confidentiality (NDA) available</li>
+            </ul>
+
+            <div class="price-ctas" style="display:flex; gap:10px; align-items:center; margin-top:auto;">
+              <a class="btn-outline" href="#contact" style="padding:10px 12px; text-decoration:none;">Request custom quote</a>
+              <button class="cta primary-cta" onclick="location.href='#contact'">Start conversation</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div style="display:flex; gap:18px; align-items:center; margin-top:18px; flex-wrap:wrap; color:var(--muted); font-size:13px;">
+        <div>Typical payment: <strong style="color:var(--text)">30% advance</strong>, remainder on delivery.</div>
+        <div>Delivery timelines vary by scope — quoted in the proposal.</div>
+        <div>NDA available upon request</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Contact ===== -->
+  <section id="contact" aria-label="Contact" style="padding:44px 20px 100px;">
+    <div style="max-width:1160px; margin:0 auto;">
+      <h2 style="font-size:24px; margin:0 0 12px; color:var(--text); font-weight:800;">Start your project</h2>
+      <p style="color:var(--muted); margin:0 0 22px;">Tell us about the part or product — upload sketches if available. We'll respond within 48–72 hours.</p>
+
+      <div style="display:grid; gap:20px; grid-template-columns: 1fr 360px; align-items:start;">
+        <!-- Left: form card -->
+        <form id="contactForm" novalidate class="contact-card" style="display:flex; flex-direction:column; gap:12px;">
+          <input type="hidden" id="formspreeEndpoint" value="">
+          <div class="field-row">
+            <label><div class="label">Name</div><input id="name" name="name" required type="text" placeholder="Your full name" class="input"></label>
+          </div>
+          <div class="field-row">
+            <label><div class="label">Email</div><input id="email" name="email" required type="email" placeholder="you@company.com" class="input"></label>
+          </div>
+
+          <div class="field-row" style="display:flex; gap:12px;">
+            <label style="flex:1;"><div class="label">Company (optional)</div><input id="company" name="company" type="text" placeholder="Company or startup name" class="input"></label>
+            <label style="width:160px;"><div class="label">Budget (optional)</div><input id="budget" name="budget" type="text" placeholder="₹ / USD" class="input"></label>
+          </div>
+
+          <div class="field-row" style="display:flex; gap:12px;">
+            <label style="flex:1;"><div class="label">Project type</div>
+              <select id="project_type" name="project_type" class="input">
+                <option value="single-part">Single part CAD</option>
+                <option value="assembly">Assembly & BOM</option>
+                <option value="feasibility">FEA / Validation</option>
+                <option value="reverse">Reverse engineering</option>
+                <option value="other">Other / Consultation</option>
+              </select>
+            </label>
+
+            <label style="width:160px;"><div class="label">Preferred timeline</div><input id="timeline" name="timeline" type="text" placeholder="e.g., 2 weeks" class="input"></label>
+          </div>
+
+          <label><div class="label">Project brief / message</div><textarea id="message" name="message" rows="6" placeholder="Describe the problem, attach reference dimensions or sketches (optional)" class="textarea"></textarea></label>
+
+          <label><div class="label">Attach a file (sketch, PDF) — optional</div><input id="attachment" name="attachment" type="file" accept=".pdf,.png,.jpg,.jpeg,.zip,.stp,.step,.iges,.igs" class="file-input"><div class="hint">Max 10MB recommended</div></label>
+
+          <div style="display:flex; gap:12px; align-items:center; margin-top:6px;">
+            <button type="submit" class="cta primary-cta">Send request</button>
+            <button type="button" id="clearBtn" class="btn-outline">Clear</button>
+            <div id="formStatus" style="color:var(--muted); font-size:14px; margin-left:8px;"></div>
+          </div>
+        </form>
+
+        <!-- Right: info card -->
+        <aside class="info-card" aria-hidden="false">
+          <div style="font-weight:800; color:var(--text); font-size:15px; margin-bottom:8px;">Prefer a quick call?</div>
+          <p style="color:var(--muted); margin:0 0 12px;">Book a 15-minute call or send a WhatsApp message — we’ll review and reply quickly.</p>
+
+          <div style="display:flex; flex-direction:column; gap:10px; margin-top:6px;">
+            <a href="tel:+919423428528" style="text-decoration:none; color:var(--text); font-weight:700;">📞 +91 94234 28528</a>
+            <a href="https://wa.me/919423428528" target="_blank" rel="noopener" style="text-decoration:none; color:var(--text); font-weight:700;">💬 WhatsApp</a>
+            <a href="mailto:mechfolk@gmail.com" style="text-decoration:none; color:var(--text); font-weight:700;">✉ mechfolk@gmail.com</a>
+          </div>
+
+          <hr style="border:none; border-top:1px solid rgba(47,58,68,0.06); margin:14px 0;">
+
+          <div style="color:var(--muted); font-size:13px; display:flex; flex-direction:column; gap:6px;">
+            <div><strong>Response time:</strong> 48–72 hours</div>
+            <div><strong>Payment:</strong> 30% advance</div>
+            <div><strong>NDA:</strong> Available on request</div>
+          </div>
+
+          <div style="margin-top:14px;">
+            <a href="#pricing" class="btn-outline" style="display:inline-block; text-decoration:none;">View pricing</a>
+            <a href="#portfolio" class="cta primary-cta" style="display:inline-block; margin-left:10px;">View portfolio</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <script>
+      (function(){
+        const FORMSPREE_ENDPOINT = document.getElementById('formspreeEndpoint').value || '';
+        const form = document.getElementById('contactForm');
+        const statusEl = document.getElementById('formStatus');
+        const clearBtn = document.getElementById('clearBtn');
+
+        function validEmail(email){
+          return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        function mailtoFallback(data){
+          const subject = encodeURIComponent('MechFolk project enquiry: ' + (data.project_type || 'Project'));
+          let body = '';
+          body += 'Name: ' + (data.name || '') + '\\n';
+          body += 'Email: ' + (data.email || '') + '\\n';
+          body += 'Company: ' + (data.company || '') + '\\n';
+          body += 'Project type: ' + (data.project_type || '') + '\\n';
+          body += 'Budget: ' + (data.budget || '') + '\\n';
+          body += 'Timeline: ' + (data.timeline || '') + '\\n\\n';
+          body += 'Message:\\n' + (data.message || '') + '\\n\\n';
+          body += 'NOTE: Attachment not included. Please attach file manually in your email if needed.';
+
+          const mailto = 'mailto:mechfolk@gmail.com' + '?subject=' + subject + '&body=' + encodeURIComponent(body);
+          window.location.href = mailto;
+        }
+
+        function showStatus(msg, isError=false){
+          statusEl.textContent = msg;
+          statusEl.style.color = isError ? '#c0392b' : 'var(--muted)';
+          setTimeout(()=> { statusEl.textContent = ''; }, 8000);
+        }
+
+        form.addEventListener('submit', async function(e){
+          e.preventDefault();
+
+          const name = document.getElementById('name').value.trim();
+          const email = document.getElementById('email').value.trim();
+          const company = document.getElementById('company').value.trim();
+          const project_type = document.getElementById('project_type').value;
+          const budget = document.getElementById('budget').value.trim();
+          const timeline = document.getElementById('timeline').value.trim();
+          const message = document.getElementById('message').value.trim();
+          const attachmentInput = document.getElementById('attachment');
+          const file = attachmentInput.files && attachmentInput.files[0];
+
+          if(!name){ showStatus('Please enter your name.', true); document.getElementById('name').focus(); return; }
+          if(!email || !validEmail(email)){ showStatus('Please enter a valid email.', true); document.getElementById('email').focus(); return; }
+
+          const formData = new FormData();
+          formData.append('name', name);
+          formData.append('email', email);
+          formData.append('company', company);
+          formData.append('project_type', project_type);
+          formData.append('budget', budget);
+          formData.append('timeline', timeline);
+          formData.append('message', message);
+
+          if(file){
+            if(file.size > 10 * 1024 * 1024){
+              showStatus('Attachment exceeds 10MB. Please upload a smaller file.', true);
+              return;
+            }
+            formData.append('attachment', file, file.name);
+          }
+
+          if(!FORMSPREE_ENDPOINT){
+            mailtoFallback({name, email, company, project_type, budget, timeline, message});
+            return;
+          }
+
+          try {
+            showStatus('Sending...');
+            const resp = await fetch(FORMSPREE_ENDPOINT, { method: 'POST', body: formData });
+            if(resp.ok){
+              form.reset();
+              showStatus('Thanks — request sent. We will respond within 48–72 hours.');
+            } else {
+              let txt = 'Submission failed — please try again.';
+              try { const j = await resp.json(); if(j && j.error) txt = j.error; } catch(err){}
+              showStatus(txt, true);
+            }
+          } catch(err){
+            console.error(err);
+            showStatus('Network error — try again or email mechfolk@gmail.com directly.', true);
+          }
+        });
+
+        clearBtn.addEventListener('click', ()=> form.reset());
+      })();
+    </script>
+  </section>
+
+  <!-- ===== About ===== -->
+  <section id="about" aria-label="About MechFolk" style="padding:48px 20px 100px;">
+    <div style="max-width:1160px; margin:0 auto;">
+      <div style="display:grid; grid-template-columns: 360px 1fr; gap:28px; align-items:start;">
+        <aside style="background:linear-gradient(180deg, rgba(88,169,240,0.04), rgba(255,255,255,0)); border-radius:12px; padding:18px; box-shadow:0 10px 30px rgba(47,58,68,0.04);">
+          <div style="width:100%; display:flex; gap:14px; align-items:center;">
+            <div style="width:92px; height:92px; border-radius:12px; overflow:hidden; flex-shrink:0; background: #fff; display:grid; place-items:center;">
+              <img src="assets/your-photo.png" alt="Aman L. Shaikh" style="width:100%; height:100%; object-fit:cover;">
+            </div>
+            <div>
+              <div style="font-weight:800; color:var(--text); font-size:16px;">Aman L. Shaikh</div>
+              <div style="font-size:13px; color:var(--muted); margin-top:4px;">Mechanical Engineer • Founder, MechFolk</div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+            <div style="background:white; padding:10px 12px; border-radius:10px; box-shadow:0 6px 18px rgba(47,58,68,0.04);">
+              <div style="font-size:13px; color:var(--muted)">Years experience</div>
+              <div style="font-weight:800; color:var(--text); font-size:16px; margin-top:6px;">3+</div>
+            </div>
+
+            <div style="background:white; padding:10px 12px; border-radius:10px; box-shadow:0 6px 18px rgba(47,58,68,0.04);">
+              <div style="font-size:13px; color:var(--muted)">Projects delivered</div>
+              <div style="font-weight:800; color:var(--text); font-size:16px; margin-top:6px;">12+</div>
+            </div>
+
+            <div style="background:white; padding:10px 12px; border-radius:10px; box-shadow:0 6px 18px rgba(47,58,68,0.04);">
+              <div style="font-size:13px; color:var(--muted)">Avg turnaround</div>
+              <div style="font-weight:800; color:var(--text); font-size:16px; margin-top:6px;">48–72 hrs</div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px; font-size:13px; color:var(--muted);">
+            <div><strong>Tools:</strong> SolidWorks, CATIA V5, AutoCAD, ANSYS Mechanical</div>
+            <div style="margin-top:6px;"><strong>Services:</strong> CAD modeling, FEA checks, fabrication drawings, BOM</div>
+          </div>
+
+          <div style="margin-top:14px; display:flex; gap:10px;">
+            <a href="#contact" class="cta" style="padding:8px 12px; font-size:14px;">Get a Quote</a>
+            <a href="assets/resume.pdf" target="_blank" class="btn-outline" style="padding:8px 12px; font-size:14px;">Download CV</a>
+          </div>
+        </aside>
+
+        <div>
+          <h2 style="margin:0 0 8px; font-size:22px; color:var(--text);">About MechFolk</h2>
+          <p style="color:var(--muted); margin:0 0 16px; font-size:15px; line-height:1.6;">
+            MechFolk is a mechanical design studio focussed on turning product ideas into manufacturable realities.
+            We combine engineering fundamentals, parametric CAD and practical shop-floor knowledge to deliver accurate models and drawings your vendor can work from immediately.
+            I (Aman) lead every project and ensure design decisions are validated for manufacturing feasibility.
+          </p>
+
+          <h3 style="margin-top:12px; font-size:16px; color:var(--text);">Certifications & Tools</h3>
+          <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top:8px;">
+            <img src="assets/catia-badge.png" alt="CATIA certified" style="height:36px; object-fit:contain;">
+            <img src="assets/solidworks-badge.png" alt="SolidWorks certified" style="height:36px; object-fit:contain;">
+            <img src="assets/autocad-badge.png" alt="AutoCAD" style="height:36px; object-fit:contain;">
+            <img src="assets/ansys-badge.png" alt="ANSYS" style="height:36px; object-fit:contain;">
+          </div>
+
+          <h3 style="margin-top:18px; font-size:16px; color:var(--text);">Selected testimonials</h3>
+          <div style="display:flex; flex-direction:column; gap:12px; margin-top:8px;">
+            <blockquote style="background:rgba(47,58,68,0.02); padding:12px; border-radius:10px; margin:0; color:var(--muted);">
+              “Delivered a complete fabrication-ready model and drawings on time. Reduced vendor RFIs and assembly time.”<br>
+              <small style="color:var(--text); font-weight:700; display:block; margin-top:8px;">— P. Singh, Manufacturing Manager</small>
+            </blockquote>
+
+            <blockquote style="background:rgba(47,58,68,0.02); padding:12px; border-radius:10px; margin:0; color:var(--muted);">
+              “Clear drawings and BOMs — vendor began production without rework.”<br>
+              <small style="color:var(--text); font-weight:700; display:block; margin-top:8px;">— R. Sharma, Product Head</small>
+            </blockquote>
+          </div>
+
+          <h3 style="margin-top:18px; font-size:15px; color:var(--text);">As seen on / Clients</h3>
+          <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top:8px;">
+            <div style="padding:8px 10px; background:white; border-radius:8px; box-shadow:0 6px 18px rgba(47,58,68,0.04);">Client A</div>
+            <div style="padding:8px 10px; background:white; border-radius:8px; box-shadow:0 6px 18px rgba(47,58,68,0.04);">Client B</div>
+            <div style="padding:8px 10px; background:white; border-radius:8px; box-shadow:0 6px 18px rgba(47,58,68,0.04);">Client C</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer>
+    <div style="max-width:1160px; margin:0 auto; display:flex; gap:20px; align-items:flex-start; justify-content:space-between; flex-wrap:wrap;">
+      <div style="min-width:220px; display:flex; gap:12px; align-items:flex-start;">
+        <div style="width:56px; height:56px; border-radius:10px; background:linear-gradient(180deg,var(--primary),var(--primary-dark)); display:grid; place-items:center; box-shadow:0 6px 18px rgba(88,169,240,0.12);">
+          <img src="assets/mechfolk-logo.svg" alt="MechFolk" style="width:44px; height:44px; object-fit:contain;">
+        </div>
+        <div>
+          <div style="font-weight:800; color:var(--text);">MechFolk</div>
+          <div style="font-size:13px; color:var(--muted); margin-top:6px; max-width:320px;">
+            Production-ready CAD, fabrication drawings & FEA for startups and manufacturers.
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:28px; flex-wrap:wrap;">
+        <div>
+          <div style="font-weight:700; color:var(--text); margin-bottom:8px;">Company</div>
+          <nav aria-label="Footer navigation" style="display:flex; flex-direction:column; gap:6px;">
+            <a href="#services" style="font-size:14px; color:var(--muted); text-decoration:none;">Services</a>
+            <a href="#portfolio" style="font-size:14px; color:var(--muted); text-decoration:none;">Portfolio</a>
+            <a href="#pricing" style="font-size:14px; color:var(--muted); text-decoration:none;">Pricing</a>
+            <a href="#about" style="font-size:14px; color:var(--muted); text-decoration:none;">About</a>
+          </nav>
+        </div>
+
+        <div>
+          <div style="font-weight:700; color:var(--text); margin-bottom:8px;">Support</div>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <a href="#contact" style="font-size:14px; color:var(--muted); text-decoration:none;">Contact</a>
+            <a href="mailto:hello@mechfolk.com" style="font-size:14px; color:var(--muted); text-decoration:none;">Email</a>
+            <a href="assets/resume.pdf" target="_blank" style="font-size:14px; color:var(--muted); text-decoration:none;">Capabilities PDF</a>
+          </div>
+        </div>
+      </div>
+
+      <div style="min-width:220px; display:flex; flex-direction:column; gap:10px; align-items:flex-end;">
+        <div style="display:flex; gap:10px; align-items:center;">
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="MechFolk on LinkedIn" style="display:inline-grid; place-items:center; width:40px; height:40px; border-radius:8px; background:transparent; border:1px solid rgba(47,58,68,0.06);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4.98 3.5C4.98 4.6 4.14 5.45 3.04 5.45 1.94 5.45 1.1 4.6 1.1 3.5 1.1 2.4 1.94 1.55 3.04 1.55 4.14 1.55 4.98 2.4 4.98 3.5ZM0 24V7.98H6V24H0ZM8.5 7.98H14V10.4H14.07C14.82 9.28 16.42 8.1 18.92 8.1 23.02 8.1 24 10.74 24 15.03V24H18V15.99C18 13.7 17.5 11.9 15.1 11.9 12.7 11.9 12.14 13.7 12.14 15.8V24H8.5V7.98Z" fill="currentColor"/></svg>
+          </a>
+
+          <a href="https://wa.me/919876543210" target="_blank" rel="noopener" aria-label="WhatsApp" style="display:inline-grid; place-items:center; width:40px; height:40px; border-radius:8px; background:transparent; border:1px solid rgba(47,58,68,0.06);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20.52 3.481A11.916 11.916 0 0012 0C5.373 0 0 5.373 0 12c0 2.115.553 4.083 1.52 5.82L0 24l6.42-1.49C8.167 23.486 10.05 24 12 24c6.627 0 12-5.373 12-12 0-3.192-1.244-6.08-3.48-8.519zM12 21.75c-1.846 0-3.627-.49-5.164-1.415l-.369-.212-3.813.884.809-3.725-.236-.382A9.062 9.062 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75zM17.25 14.25c-.125-.188-.6-.375-1.25-.625-.65-.25-1.75-.875-2.025-.938-.275-.062-.475-.125-.688.062-.187.188-.725.625-.875.75-.15.125-.3.125-.55.062-.25-.062-1-.375-1.9-1.175-.7-.65-1.175-1.45-1.312-1.687-.125-.237 0-.363.088-.475.088-.112.2-.275.3-.412.1-.137.125-.237.188-.387.062-.15.03-.275-.012-.387-.05-.112-.688-1.725-.95-2.375-.25-.625-.5-.538-.687-.55-.175-.012-.375-.012-.588-.012-.212 0-.55.075-.838.35-.275.275-1.05 1.025-1.05 2.5 0 1.475 1.075 2.9 1.225 3.1.15.2 2.125 3.312 5.15 4.65 3.025 1.337 3.025.9 3.562.85.537-.05 1.8-.725 2.062-1.425.262-.7.262-1.3.188-1.437z" fill="currentColor"/></svg>
+          </a>
+
+          <a href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub" style="display:inline-grid; place-items:center; width:40px; height:40px; border-radius:8px; background:transparent; border:1px solid rgba(47,58,68,0.06);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 .5C5.73.5.75 5.48.75 11.75c0 4.95 3.2 9.15 7.64 10.63.56.1.76-.24.76-.53 0-.26-.01-.96-.02-1.88-3.1.68-3.75-1.5-3.75-1.5-.51-1.3-1.24-1.65-1.24-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.17 1.72 1.17 1 .017 1.56-.67 1.56-.67.99-1.69 2.6-1.2 3.24-.92.1-.72.39-1.2.71-1.48-2.48-.28-5.09-1.24-5.09-5.51 0-1.22.44-2.22 1.16-3.01-.12-.28-.5-1.41.11-2.94 0 0 .96-.31 3.14 1.16.91-.25 1.89-.37 2.86-.37.97 0 1.95.12 2.86.37 2.18-1.47 3.14-1.16 3.14-1.16.61 1.53.23 2.66.11 2.94.72.79 1.16 1.79 1.16 3.01 0 4.28-2.61 5.23-5.1 5.5.4.34.76 1.02.76 2.06 0 1.49-.01 2.69-.01 3.05 0 .29.2.64.77.53C20.05 20.9 23.25 16.7 23.25 11.75 23.25 5.48 18.27.5 12 .5z" fill="currentColor"/></svg>
+          </a>
+        </div>
+
+        <div style="font-size:13px; color:var(--muted); text-align:right;">
+          <div id="copyrightLine">© <span id="currentYear"></span> MechFolk</div>
+          <div style="margin-top:6px;">GST invoicing available • NDA on request</div>
+        </div>
+      </div>
+    </div>
+
+    <button id="backToTop" aria-label="Back to top" style="display:none;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 14L12 8L18 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+
+    <script>
+      document.getElementById('currentYear').textContent = new Date().getFullYear();
+      const btt = document.getElementById('backToTop');
+      btt.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+      function toggleBtt(){ if(window.scrollY > 300) btt.style.display = 'grid'; else btt.style.display = 'none'; }
+      window.addEventListener('scroll', toggleBtt);
+      toggleBtt();
+    </script>
+  </footer>
+
+</main>
+
+<!-- ===== Small helper scripts (nav, dark mode, mobile menu, lazy-loading) ===== -->
+<script>
+  // Mobile nav toggling
+  const toggle = document.getElementById("navToggle");
+  const menu = document.getElementById("mobileMenu");
+  function openMenu(){ menu.style.display = "block"; toggle.classList.add("open"); menu.setAttribute('aria-hidden','false'); }
+  function closeMenu(){ menu.style.display = "none"; toggle.classList.remove("open"); menu.setAttribute('aria-hidden','true'); }
+  toggle && toggle.addEventListener("click", ()=>{ if(toggle.classList.contains("open")) closeMenu(); else openMenu(); });
+  menu && menu.addEventListener("click", (e)=>{ if(e.target.tagName.toLowerCase() === "a") closeMenu(); });
+  document.addEventListener("keydown", (e)=>{ if(e.key === "Escape") closeMenu(); });
+
+  // Dark mode toggle (persist)
+  (function(){
+    const btn = document.getElementById('darkToggle');
+    if(!btn) return;
+    function setMode(isDark){
+      document.documentElement.classList.toggle('dark', !!isDark);
+      try{ localStorage.setItem('mf-dark', !!isDark); }catch(e){}
+      btn.textContent = isDark ? '☀️' : '🌙';
+      btn.setAttribute('aria-pressed', !!isDark);
+    }
+    btn.addEventListener('click', ()=> { const isDarkNow = document.documentElement.classList.contains('dark'); setMode(!isDarkNow); });
+    (function init(){ let saved = null; try{ saved = localStorage.getItem('mf-dark'); }catch(e){ saved = null; } if(saved !== null){ setMode(saved === 'true'); } else { const osPref = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches; setMode(osPref); }})();
+  })();
+
+  // Lazy-load images attribute fallback and intersection observer for data-src
+  (function(){
+    document.querySelectorAll('img').forEach(img=>{ if(!img.hasAttribute('loading')) img.setAttribute('loading','lazy'); });
+    if('IntersectionObserver' in window){
+      const io = new IntersectionObserver((entries, obs)=>{
+        entries.forEach(e=>{
+          if(e.isIntersecting){
+            const el = e.target;
+            if(el.dataset.src){ el.src = el.dataset.src; el.removeAttribute('data-src'); }
+            if(el.dataset.bg){ el.style.backgroundImage = 'url('+el.dataset.bg+')'; el.removeAttribute('data-bg'); }
+            obs.unobserve(el);
+          }
+        });
+      }, {rootMargin: '200px'});
+      document.querySelectorAll('img[data-src], [data-bg]').forEach(i=>io.observe(i));
+    }
+  })();
+
+  // Optional small patch to ensure modal stacks on mobile if opened programmatically
+  (function(){
+    if(typeof openModal === 'function'){
+      const origOpen = openModal;
+      window.openModal = function(id){
+        origOpen(id);
+        setTimeout(()=>{
+          const modal = document.getElementById('caseModal'); if(!modal) return;
+          const inner = modal.querySelector('.modal-inner');
+          if(inner && window.innerWidth <= 880){
+            inner.style.maxWidth = 'calc(100% - 24px)';
+            inner.style.width = 'calc(100% - 24px)';
+            inner.style.margin = '12px auto';
+            const article = inner.querySelector('article'); if(article) article.style.gridTemplateColumns = '1fr';
+            inner.style.maxHeight = (window.innerHeight - 40) + 'px';
+            inner.style.overflowY = 'auto';
+          }
+        }, 40);
+      };
+    }
+    window.addEventListener('resize', ()=>{
+      const modal = document.getElementById('caseModal'); if(!modal) return;
+      if(modal.style.display === 'block' && window.innerWidth <= 880){
+        const inner = modal.querySelector('.modal-inner'); if(inner){ inner.style.maxWidth = 'calc(100% - 24px)'; inner.style.width = 'calc(100% - 24px)'; inner.style.maxHeight = (window.innerHeight - 40) + 'px'; }
+      }
+    });
+  })();
+</script>
+<script>
+/* ========== GLOBAL IMAGE FALLBACK HANDLER ========== */
+(function(){
+  const fallbackSrc = "assets/placeholder.jpg";
+
+  document.querySelectorAll("img").forEach(img => {
+    img.addEventListener("error", function () {
+      if (this.src.indexOf("placeholder.jpg") === -1) {
+        this.src = fallbackSrc;
+      }
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
